@@ -1,0 +1,1059 @@
+{
+ "rock_a": {
+  "size": [
+   2.89,
+   1.99,
+   2.26
+  ],
+  "tile": false,
+  "note": "巨石 A：圆钝大石，约 2.7×1.9×2.3 m；圆形碰撞半径约 1.2",
+  "bbox_min": [
+   -1.27,
+   -0.41,
+   -1.1
+  ],
+  "bbox_max": [
+   1.62,
+   1.58,
+   1.16
+  ],
+  "tris": 100,
+  "materials": [
+   "P_Stone"
+  ]
+ },
+ "rock_b": {
+  "size": [
+   1.8,
+   2.84,
+   1.29
+  ],
+  "tile": false,
+  "note": "巨石 B：斜立石板，约 1.8×2.3×1.4 m；圆形碰撞半径约 0.8",
+  "bbox_min": [
+   -0.99,
+   -0.42,
+   -0.57
+  ],
+  "bbox_max": [
+   0.81,
+   2.42,
+   0.72
+  ],
+  "tris": 120,
+  "materials": [
+   "P_Stone"
+  ]
+ },
+ "shore_rock": {
+  "size": [
+   4.1,
+   0.52,
+   2.71
+  ],
+  "tile": false,
+  "note": "湖岸石：一组扁平石块，约 3.6×0.5×2.6 m，沿湖岸成排摆放",
+  "bbox_min": [
+   -2.34,
+   -0.14,
+   -1.44
+  ],
+  "bbox_max": [
+   1.76,
+   0.38,
+   1.27
+  ],
+  "tris": 100,
+  "materials": [
+   "P_Stone"
+  ]
+ },
+ "rubble": {
+  "size": [
+   3.3,
+   0.87,
+   2.22
+  ],
+  "tile": false,
+  "note": "碎石堆：碎石 + 断裂木板 + 弯折铁条，约 3.2×1.0×2.4 m",
+  "bbox_min": [
+   -1.84,
+   -0.2,
+   -1.19
+  ],
+  "bbox_max": [
+   1.46,
+   0.67,
+   1.03
+  ],
+  "tris": 160,
+  "materials": [
+   "P_Dark",
+   "P_Stone",
+   "P_Wood"
+  ]
+ },
+ "dead_tree_a": {
+  "size": [
+   3.28,
+   7.02,
+   3.38
+  ],
+  "tile": false,
+  "note": "枯树 A：高约 7 m 的扭曲枯树，树冠约 3.3 m 宽；碰撞只取树干（半径约 0.35）",
+  "bbox_min": [
+   -1.34,
+   -0.11,
+   -1.07
+  ],
+  "bbox_max": [
+   1.94,
+   6.91,
+   2.3
+  ],
+  "tris": 1280,
+  "materials": [
+   "P_Bark"
+  ]
+ },
+ "dead_tree_b": {
+  "size": [
+   3.01,
+   4.93,
+   2.34
+  ],
+  "tile": false,
+  "note": "枯树 B：高约 5 m、略向 +x 倾斜的枯树；碰撞只取树干（半径约 0.3）",
+  "bbox_min": [
+   -1.32,
+   -0.11,
+   -0.96
+  ],
+  "bbox_max": [
+   1.69,
+   4.82,
+   1.38
+  ],
+  "tris": 1560,
+  "materials": [
+   "P_Bark"
+  ]
+ },
+ "bush": {
+  "size": [
+   2.12,
+   1.23,
+   1.53
+  ],
+  "tile": false,
+  "note": "灌木：暗绿低矮灌木丛，约 1.8×1.1×1.6 m（无碰撞，可实例化）",
+  "bbox_min": [
+   -0.92,
+   -0.08,
+   -0.88
+  ],
+  "bbox_max": [
+   1.2,
+   1.15,
+   0.65
+  ],
+  "tris": 156,
+  "materials": [
+   "P_Bark",
+   "P_Leaf"
+  ]
+ },
+ "grass_clump": {
+  "size": [
+   0.56,
+   0.49,
+   0.72
+  ],
+  "tile": false,
+  "note": "草丛：约 0.7 m 宽、0.3–0.5 m 高的十余片弯曲草叶（双面材质 P_Grass，< 60 面），供 InstancedMesh 大量撒布；顶点 y 越高越该摆动（风动顶点着色器可用 position.y 作为权重）",
+  "bbox_min": [
+   -0.34,
+   0.0,
+   -0.44
+  ],
+  "bbox_max": [
+   0.22,
+   0.49,
+   0.28
+  ],
+  "tris": 48,
+  "materials": [
+   "P_Grass"
+  ]
+ },
+ "hill_edge": {
+  "size": [
+   12.0,
+   3.99,
+   8.0
+  ],
+  "tile": true,
+  "note": "丘陵边缘：长 12 m（x∈[-6,6]）的低矮草坡，前缘 z=+3 贴地（y≈0），向 −z 抬升到约 3.5 m（z=-5）；沿 x 无缝拼接（两端截面一致），用作房间南侧的自然边界；正面（坡面）朝 +z",
+  "tile_len": 12,
+  "tile_axis": "x",
+  "bbox_min": [
+   -6.0,
+   -0.21,
+   -5.0
+  ],
+  "bbox_max": [
+   6.0,
+   3.77,
+   3.0
+  ],
+  "tris": 524,
+  "materials": [
+   "P_Stone",
+   "P_Turf"
+  ]
+ },
+ "far_mountain": {
+  "size": [
+   120.0,
+   31.62,
+   30.0
+  ],
+  "tile": false,
+  "note": "远山剪影：长 120 m（x∈[-60,60]），高 ~32 m，深 30 m；两端渐低，可相互重叠 10–20 m 排成山脉；无底面；材质 P_Far（夜色中只需剪影）",
+  "bbox_min": [
+   -60.0,
+   0.0,
+   -15.0
+  ],
+  "bbox_max": [
+   60.0,
+   31.62,
+   15.0
+  ],
+  "tris": 360,
+  "materials": [
+   "P_Far"
+  ]
+ },
+ "stake": {
+  "size": [
+   0.42,
+   0.98,
+   0.36
+  ],
+  "tile": false,
+  "note": "木桩：低矮斜插的削尖木桩，高约 0.9 m；碰撞圆半径 0.2（房间 3 的督军冲锋会被卡住）",
+  "bbox_min": [
+   -0.17,
+   -0.08,
+   -0.17
+  ],
+  "bbox_max": [
+   0.26,
+   0.91,
+   0.19
+  ],
+  "tris": 72,
+  "materials": [
+   "P_Bark",
+   "P_Dark"
+  ]
+ },
+ "stake_cluster": {
+  "size": [
+   1.23,
+   1.13,
+   1.12
+  ],
+  "tile": false,
+  "note": "木桩簇：4 根向外斜的木桩用绳捆在一起，约 1.6×1.1×1.6 m；碰撞圆半径约 0.65",
+  "bbox_min": [
+   -0.61,
+   -0.08,
+   -0.56
+  ],
+  "bbox_max": [
+   0.62,
+   1.04,
+   0.56
+  ],
+  "tris": 384,
+  "materials": [
+   "P_Bark",
+   "P_Dark"
+  ]
+ },
+ "fence": {
+  "size": [
+   4.0,
+   2.0,
+   0.33
+  ],
+  "tile": true,
+  "note": "栅栏：精确 4 m 拼接段（x∈[-2,2]），高约 1.75 m，厚 0.3 m；尖头竖板等距跨段连续，每段两端各一根立柱（x=±1.9）；正面朝 +z",
+  "tile_len": 4,
+  "tile_axis": "x",
+  "bbox_min": [
+   -2.0,
+   -0.0,
+   -0.18
+  ],
+  "bbox_max": [
+   2.0,
+   2.0,
+   0.15
+  ],
+  "tris": 608,
+  "materials": [
+   "P_Bark",
+   "P_Dark",
+   "P_Iron",
+   "P_Wood"
+  ]
+ },
+ "fence_break": {
+  "size": [
+   4.0,
+   2.0,
+   0.33
+  ],
+  "tile": true,
+  "note": "可爆破栅栏：与 fence 外形、占地完全相同（4 m 段），但每块竖板 / 立柱 / 半截横档 / 半截铁箍都是独立子节点 fence_break__p0..p22（枢轴在各自中心），游戏端爆破时给每块施加速度和角速度",
+  "tile_len": 4,
+  "tile_axis": "x",
+  "parts": {
+   "fence_break__p0": {
+    "pivot": [
+     -1.846,
+     0.808,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p1": {
+    "pivot": [
+     -1.538,
+     0.792,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p2": {
+    "pivot": [
+     -1.231,
+     0.792,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p3": {
+    "pivot": [
+     -0.923,
+     0.749,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p4": {
+    "pivot": [
+     -0.615,
+     0.814,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p5": {
+    "pivot": [
+     -0.308,
+     0.786,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p6": {
+    "pivot": [
+     0.0,
+     0.794,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p7": {
+    "pivot": [
+     0.308,
+     0.775,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p8": {
+    "pivot": [
+     0.615,
+     0.765,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p9": {
+    "pivot": [
+     0.923,
+     0.746,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p10": {
+    "pivot": [
+     1.231,
+     0.808,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p11": {
+    "pivot": [
+     1.538,
+     0.789,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p12": {
+    "pivot": [
+     1.846,
+     0.791,
+     0.07
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p13": {
+    "pivot": [
+     -1.9,
+     0.9,
+     -0.08
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p14": {
+    "pivot": [
+     1.9,
+     0.9,
+     -0.08
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p15": {
+    "pivot": [
+     -1,
+     0.45,
+     0.0
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p16": {
+    "pivot": [
+     1,
+     0.45,
+     0.0
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p17": {
+    "pivot": [
+     -1,
+     1.2,
+     0.0
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p18": {
+    "pivot": [
+     1,
+     1.2,
+     0.0
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p19": {
+    "pivot": [
+     -1,
+     0.5,
+     0.115
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p20": {
+    "pivot": [
+     1,
+     0.5,
+     0.115
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p21": {
+    "pivot": [
+     -1,
+     1.25,
+     0.115
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   },
+   "fence_break__p22": {
+    "pivot": [
+     1,
+     1.25,
+     0.115
+    ],
+    "note": "可拆块：枢轴在自身中心"
+   }
+  },
+  "piece_count": 23,
+  "bbox_min": [
+   -2.0,
+   -0.0,
+   -0.18
+  ],
+  "bbox_max": [
+   2.0,
+   2.0,
+   0.15
+  ],
+  "tris": 608,
+  "materials": [
+   "P_Bark",
+   "P_Dark",
+   "P_Iron",
+   "P_Wood"
+  ]
+ },
+ "crate": {
+  "size": [
+   1.13,
+   1.12,
+   1.13
+  ],
+  "tile": false,
+  "note": "木箱：1.1 m 立方（带包边与斜撑），可堆叠（顶面 y=1.1），可破坏；碰撞盒 1.1×1.1×1.1",
+  "bbox_min": [
+   -0.56,
+   0.0,
+   -0.56
+  ],
+  "bbox_max": [
+   0.56,
+   1.12,
+   0.56
+  ],
+  "tris": 284,
+  "materials": [
+   "P_Dark",
+   "P_Wood"
+  ]
+ },
+ "crate_stack": {
+  "size": [
+   3.18,
+   2.22,
+   1.48
+  ],
+  "tile": false,
+  "note": "木箱堆：底层 2 个 + 上层 1 个 + 侧边小箱，约 2.9×2.2×1.6 m；碰撞盒约 2.4×2.2×1.3（房间 4 的箱垒）",
+  "bbox_min": [
+   -1.17,
+   0.0,
+   -0.67
+  ],
+  "bbox_max": [
+   2.02,
+   2.22,
+   0.82
+  ],
+  "tris": 1136,
+  "materials": [
+   "P_Dark",
+   "P_Wood"
+  ]
+ },
+ "barrel": {
+  "size": [
+   0.64,
+   0.94,
+   0.62
+  ],
+  "tile": false,
+  "note": "木桶：鼓腹木桶，直径约 0.62 m，高 0.92 m，三道铁箍；碰撞圆半径 0.32",
+  "bbox_min": [
+   -0.32,
+   0.0,
+   -0.31
+  ],
+  "bbox_max": [
+   0.32,
+   0.94,
+   0.31
+  ],
+  "tris": 656,
+  "materials": [
+   "P_Bark",
+   "P_Dark",
+   "P_Iron",
+   "P_Wood"
+  ]
+ },
+ "watch_platform": {
+  "size": [
+   3.32,
+   5.86,
+   3.44
+  ],
+  "tile": false,
+  "note": "瞭望台：木制小塔，底 2.8 m 见方，平台行走高度 y=3.4，顶棚高约 5.4 m；爬梯在 +z 面；吊灯挂点 watch_platform__S_light",
+  "walk_y": 3.4,
+  "sockets": {
+   "watch_platform__S_light": [
+    0.6,
+    4.45,
+    0.6
+   ]
+  },
+  "bbox_min": [
+   -1.66,
+   -0.01,
+   -1.66
+  ],
+  "bbox_max": [
+   1.66,
+   5.85,
+   1.78
+  ],
+  "tris": 704,
+  "materials": [
+   "P_Bark",
+   "P_Dark",
+   "P_Glow",
+   "P_Wood"
+  ]
+ },
+ "summoner": {
+  "size": [
+   1.83,
+   2.16,
+   1.83
+  ],
+  "tile": false,
+  "note": "召唤装置：帝国召唤桩，高约 2.2 m，底座直径 1.9 m；蓝色晶核（P_Crystal）悬浮在三根铜爪之间；summoner__ring 绕本地 y 轴旋转；挂点 summoner__S_core（晶核，蓝光粒子 / 点光源）、summoner__S_spawn（正前方地面刷怪点）；碰撞圆半径 0.9",
+  "parts": {
+   "summoner__ring": {
+    "pivot": [
+     0,
+     1.55,
+     0
+    ],
+    "note": "晶核外环：绕本地 y 轴旋转（损毁 / 召唤结束时停止）"
+   }
+  },
+  "sockets": {
+   "summoner__S_core": [
+    0,
+    1.55,
+    0
+   ],
+   "summoner__S_spawn": [
+    0,
+    0,
+    1.6
+   ]
+  },
+  "bbox_min": [
+   -0.92,
+   0.0,
+   -0.91
+  ],
+  "bbox_max": [
+   0.92,
+   2.16,
+   0.91
+  ],
+  "tris": 1124,
+  "materials": [
+   "P_Brass",
+   "P_Crystal",
+   "P_Dark",
+   "P_Iron",
+   "P_Red"
+  ]
+ },
+ "summoner_broken": {
+  "size": [
+   2.93,
+   2.16,
+   2.69
+  ],
+  "tile": false,
+  "note": "损毁的召唤装置（召唤结束 / 被打坏后替换）：底座相同，铜爪折断，晶核碎裂只剩残片，外环掉在地上；冒烟挂点 summoner_broken__S_smoke",
+  "sockets": {
+   "summoner_broken__S_smoke": [
+    0,
+    1.2,
+    0
+   ]
+  },
+  "bbox_min": [
+   -1.39,
+   -0.05,
+   -1.48
+  ],
+  "bbox_max": [
+   1.54,
+   2.11,
+   1.21
+  ],
+  "tris": 1028,
+  "materials": [
+   "P_Brass",
+   "P_Crystal",
+   "P_Dark",
+   "P_Iron",
+   "P_Red"
+  ]
+ },
+ "exp_tank": {
+  "size": [
+   1.82,
+   2.67,
+   1.7
+  ],
+  "tile": false,
+  "note": "实验罐：竖立胶囊罐，高约 2.6 m，直径约 1.5 m；罐芯微弱绿光（P_Toxic）；挂点 exp_tank__S_glow（罐芯中心）；碰撞圆半径 0.75",
+  "sockets": {
+   "exp_tank__S_glow": [
+    0,
+    1.25,
+    0
+   ]
+  },
+  "bbox_min": [
+   -0.74,
+   -0.01,
+   -0.85
+  ],
+  "bbox_max": [
+   1.07,
+   2.67,
+   0.85
+  ],
+  "tris": 1430,
+  "materials": [
+   "P_Beacon",
+   "P_Brass",
+   "P_Dark",
+   "P_Iron",
+   "P_Red",
+   "P_Toxic"
+  ]
+ },
+ "generator": {
+  "size": [
+   2.42,
+   2.56,
+   1.94
+  ],
+  "tile": false,
+  "note": "发电机：底座 2.4×1.4 m，高约 2.5 m；两根感应线圈发蓝光（P_Crystal），挂点 generator__S_arc（两个铜球之间，电弧特效）；碰撞盒 2.4×1.4",
+  "sockets": {
+   "generator__S_arc": [
+    0,
+    2.38,
+    0
+   ]
+  },
+  "bbox_min": [
+   -1.2,
+   -0.0,
+   -1.24
+  ],
+  "bbox_max": [
+   1.22,
+   2.56,
+   0.7
+  ],
+  "tris": 1684,
+  "materials": [
+   "P_Beacon",
+   "P_Brass",
+   "P_Crystal",
+   "P_Dark",
+   "P_Iron",
+   "P_Red"
+  ]
+ },
+ "lamp_post": {
+  "size": [
+   1.18,
+   4.84,
+   0.6
+  ],
+  "tile": false,
+  "note": "帝国路灯：高约 4.8 m，铜灯笼吊在 +x 0.65 m，暖色灯光（P_Glow）；点光源挂点 lamp_post__S_light",
+  "sockets": {
+   "lamp_post__S_light": [
+    0.65,
+    4.32,
+    0
+   ]
+  },
+  "bbox_min": [
+   -0.3,
+   0.0,
+   -0.3
+  ],
+  "bbox_max": [
+   0.88,
+   4.84,
+   0.3
+  ],
+  "tris": 492,
+  "materials": [
+   "P_Brass",
+   "P_Dark",
+   "P_Glow",
+   "P_Stone"
+  ]
+ },
+ "lightning_rod": {
+  "size": [
+   4.3,
+   9.41,
+   4.22
+  ],
+  "tile": false,
+  "note": "避雷桅杆（Boss 场落雷来源）：高约 9.3 m 的金属桅杆，三根拉索落地半径 2.4 m；顶端挂点 lightning_rod__S_tip（电光 / 落雷起点）；碰撞圆半径 0.5（只取底座）",
+  "sockets": {
+   "lightning_rod__S_tip": [
+    0,
+    9.4,
+    0
+   ]
+  },
+  "bbox_min": [
+   -1.89,
+   -0.01,
+   -2.47
+  ],
+  "bbox_max": [
+   2.42,
+   9.4,
+   1.76
+  ],
+  "tris": 740,
+  "materials": [
+   "P_Brass",
+   "P_Crystal",
+   "P_Dark",
+   "P_Iron",
+   "P_Red",
+   "P_Stone"
+  ]
+ },
+ "banner_pole": {
+  "size": [
+   2.37,
+   7.96,
+   0.7
+  ],
+  "tile": false,
+  "note": "帝国旗杆：杆高 7.6 m，红底金色牛头旗 1.6×4.2 m 挂在 +x 横杆下（banner_pole__flag）",
+  "parts": {
+   "banner_pole__flag": {
+    "pivot": [
+     1.0,
+     6.98,
+     0
+    ],
+    "note": "旗面：枢轴在顶边中点，可绕本地 x 轴小幅摆动；0..1 贴花 UV（keep_uv）"
+   }
+  },
+  "bbox_min": [
+   -0.35,
+   0.0,
+   -0.35
+  ],
+  "bbox_max": [
+   2.02,
+   7.96,
+   0.35
+  ],
+  "tris": 488,
+  "materials": [
+   "P_Banner",
+   "P_Brass",
+   "P_Dark",
+   "P_Stone"
+  ]
+ },
+ "room_gate": {
+  "size": [
+   7.4,
+   5.6,
+   1.1
+  ],
+  "tile": false,
+  "note": "房间能量门：总宽 7.1 m、高 5.2 m，通道 x∈[-2.85,2.85]、高 4.4 m；正面朝 +z（路线沿 x 时请绕 y 转 90°）。room_gate__field 为双面半透明发光能量面（P_Field，alpha 0.5），房间清空时淡出并关闭碰撞",
+  "parts": {
+   "room_gate__field": {
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "note": "能量面：清房后淡出（material.opacity → 0）并隐藏"
+   }
+  },
+  "bbox_min": [
+   -3.7,
+   0.0,
+   -0.55
+  ],
+  "bbox_max": [
+   3.7,
+   5.6,
+   0.55
+  ],
+  "tris": 774,
+  "materials": [
+   "P_Beacon",
+   "P_Brass",
+   "P_Crystal",
+   "P_Dark",
+   "P_Field",
+   "P_Iron",
+   "P_Red",
+   "P_Stone"
+  ]
+ },
+ "lighthouse": {
+  "size": [
+   11.58,
+   23.34,
+   9.48
+  ],
+  "tile": false,
+  "note": "湖心灯塔（远景地标，60–150 m 外观看）：废弃帝国信标塔，高约 21 m，建在直径约 11 m 的礁石小岛上；y=0 为湖面，礁石向下延伸到约 −1 m。灯室 lighthouse__lamp 枢轴 (0,17.3,0) 绕本地 y 轴缓慢旋转（两侧遮光板形成扫射感）；红色信标挂点 lighthouse__S_beacon",
+  "parts": {
+   "lighthouse__lamp": {
+    "pivot": [
+     0,
+     17.3,
+     0
+    ],
+    "note": "灯室：绕本地 y 轴缓慢旋转（约 0.5 rad/s）"
+   }
+  },
+  "sockets": {
+   "lighthouse__S_beacon": [
+    0,
+    17.3,
+    0
+   ]
+  },
+  "bbox_min": [
+   -5.42,
+   -1.74,
+   -5.21
+  ],
+  "bbox_max": [
+   6.16,
+   21.6,
+   4.27
+  ],
+  "tris": 772,
+  "materials": [
+   "P_Beacon",
+   "P_Brass",
+   "P_Dark",
+   "P_Iron",
+   "P_Red",
+   "P_Stone"
+  ]
+ },
+ "test_tower": {
+  "size": [
+   5.06,
+   24.72,
+   4.92
+  ],
+  "tile": false,
+  "note": "废弃实验塔（南面山坡远景）：三角格构桅杆高约 25 m，顶部平台断裂倾斜，断缆垂挂；暗红警示灯挂点 test_tower__S_light",
+  "sockets": {
+   "test_tower__S_light": [
+    0.25,
+    18.86,
+    1.27
+   ]
+  },
+  "bbox_min": [
+   -2.53,
+   -0.03,
+   -1.67
+  ],
+  "bbox_max": [
+   2.53,
+   24.7,
+   3.25
+  ],
+  "tris": 822,
+  "materials": [
+   "P_Beacon",
+   "P_Dark",
+   "P_Iron",
+   "P_Red",
+   "P_Stone"
+  ]
+ },
+ "dirt_patch": {
+  "size": [
+   4.24,
+   0.0,
+   3.99
+  ],
+  "tile": false,
+  "note": "踩踏泥地贴花：约 4×4 m 的不规则平面，离地 1.5 cm（y=0.015），贴图边缘渐变为草地色；随机旋转 / 缩放撒在草地上",
+  "bbox_min": [
+   -2.01,
+   0.01,
+   -2.0
+  ],
+  "bbox_max": [
+   2.24,
+   0.01,
+   1.99
+  ],
+  "tris": 18,
+  "materials": [
+   "P_Dirt"
+  ]
+ },
+ "scorch_mark": {
+  "size": [
+   3.17,
+   0.0,
+   2.8
+  ],
+  "tile": false,
+  "note": "焦痕贴花：约 3 m 的不规则平面，离地 2 cm（y=0.02），炭黑中心 + 焦褐外圈；用于爆炸点 / 损毁装置周围",
+  "bbox_min": [
+   -1.82,
+   0.02,
+   -1.32
+  ],
+  "bbox_max": [
+   1.36,
+   0.02,
+   1.47
+  ],
+  "tris": 16,
+  "materials": [
+   "P_Scorch"
+  ]
+ }
+}

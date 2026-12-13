@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>裂隙勇者 · 械王之巢</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="stylesheet" href="css/style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="game">
+  <canvas id="view"></canvas>
+
+  <!-- ============ 全屏特效层 ============ -->
+  <div id="vignette"></div>
+  <div id="flash"></div>
+  <div id="cutin"><div class="cutin-band"><div class="cutin-portrait"></div><div class="cutin-text"><small>觉醒奥义</small><b>极·鬼剑术（暴风式）</b></div></div></div>
+  <div id="dmg-layer"></div>
+
+  <!-- ============ 标题界面 ============ -->
+  <div id="title-screen" class="screen">
+    <div class="title-logo">
+      <div class="logo-sub">RIFT&nbsp;BRAVE</div>
+      <h1>裂隙勇者</h1>
+      <div class="logo-tag">— 械王之巢 —</div>
+    </div>
+    <div class="title-menu">
+      <button class="menu-btn primary" id="btn-start"><span>开始战斗</span></button>
+      <button class="style-switch" id="title-style" type="button">
+        <img id="title-portrait" alt="">
+        <span><strong class="style-name">剑魂</strong><small id="style-preview"></small></span>
+        <span><kbd>V</kbd> 切换英雄</span>
+      </button>
+      <div class="enemy-tabs" aria-label="查看角色">
+        <button class="enemy-tab">全景</button><button class="enemy-tab">械王</button><button class="enemy-tab">弧电</button><button class="enemy-tab">冲角</button><button class="enemy-tab">棱晶</button>
+        <button class="enemy-tab">猫妖</button><button class="enemy-tab">牛头兵</button><button class="enemy-tab">英雄</button>
+      </div>
+      <div id="enemy-info" aria-live="polite"></div>
+      <div id="preview-keys" class="hidden">
+        <button data-preview="E"></button><button data-preview="G"></button><button data-preview="H"></button>
+      </div>
+      <span class="rotate-tip">左右拖动，旋转查看模型</span>
+    </div>
+    <div class="title-help">
+      <div><kbd>←↑↓→</kbd> 移动（双击奔跑）　<kbd>X</kbd> 按住连击　<kbd>C</kbd> 跳跃　<kbd>Z</kbd> 后跳</div>
+      <div><kbd>Shift</kbd> 闪避　即将被击中时闪避，按 <kbd>X</kbd> 反击</div>
+      <div><kbd>Q W E R T Y</kbd> <kbd>A S D F G H</kbd> 技能　<kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 药剂　<kbd>Esc</kbd> 暂停　<kbd>M</kbd> 音乐开关</div>
+    </div>
+    <div class="title-foot">黑湖试验场　/　领主挑战</div>
+  </div>
+
+  <!-- ============ 战斗 HUD ============ -->
+  <div id="hud" class="hidden">
+    <!-- 左上：角色信息 -->
+    <div id="player-panel">
+      <div class="portrait"><img id="player-portrait" alt="" /><div class="rank-badge">✦</div></div>
+      <div class="pinfo">
+        <div class="pname">Lv.110 剑魂</div>
+        <div class="bar hp"><div class="fill" id="hp-fill"></div><span id="hp-text">0 / 0</span></div>
+        <div class="bar mp"><div class="fill" id="mp-fill"></div><span id="mp-text">0 / 0</span></div>
+        <div class="buffs" id="buff-icons"></div>
+      </div>
+    </div>
+    <!-- 顶部 Boss 血条 -->
+    <div id="boss-bar" class="hidden">
+      <div class="boss-portrait"><img id="boss-portrait" alt="" /><span>BOSS</span></div>
+      <div class="boss-body">
+        <div class="boss-name">Lv.110 领主 · 牛头械王<span id="boss-action"></span><span id="boss-bleed"></span></div>
+        <div class="boss-hp"><div class="layer next" id="boss-next"></div><div class="layer lag" id="boss-lag"></div><div class="layer cur" id="boss-cur"></div><b id="boss-count">x35</b></div>
+        <div class="boss-break"><div id="boss-break-fill"></div><span id="boss-break-text">破韧</span></div>
+      </div>
+    </div>
+
+    <!-- 右上：小地图 -->
+    <div id="minimap">
+      <div class="mm-head"><span>⌄ ch.36 黑湖试验场</span><i class="ico" data-ico="globe"></i></div>
+      <div class="mm-title">湖畔试验台 - 领主房</div>
+      <canvas id="mm-canvas" width="260" height="260"></canvas>
+    </div>
+
+    <!-- 任务面板 -->
+    <div id="quest">
+      <div class="q-tabs"><span class="on">挑战目标</span></div>
+      <div class="q-item"><b class="main">[主线] 械王之巢</b><p id="q-main">击败领主「牛头械王」</p></div>
+      <div class="q-item"><b class="guide">[引导] 连招大师</b><p id="q-combo">达成 30 连击（0/30）</p></div>
+      <div class="q-item"><b class="week">[挑战] 破除护盾</b><p id="q-turret">保护模式中限时清除机兵（0/2）</p></div>
+    </div>
+
+    <!-- 左下：聊天框 -->
+    <div id="chat">
+      <div class="c-tabs"><span class="on">战斗记录</span></div>
+      <div class="c-log" id="chat-log"></div>
+    </div>
+
+    <!-- 底部技能栏 -->
+    <div id="skillbar">
+      <div id="counter-prompt" class="hidden" role="status">完美闪避 <kbd>X</kbd> 反击<i></i></div>
+      <div id="hero-move"></div>
+      <div class="orb hp"><div class="liquid" id="orb-hp"></div><div class="glass"></div><span id="orb-hp-text">100%</span></div>
+      <div class="sb-center">
+        <div id="dodge" title="Shift 沿移动方向闪避，松开方向键向后闪。完美闪避后按 X 反击。">
+          <kbd>Shift</kbd>
+          <svg viewBox="0 0 48 32" fill="currentColor" aria-hidden="true">
+            <path d="M3 10h14l-3 3H1zm3 6h14l-4 4H2zm-4 7h10l-3 2H0z" opacity=".6"/>
+            <path d="M13 3l19 12L9 30l12-15z" opacity=".72"/>
+            <path d="M26 1l21 14-26 16 14-16z"/>
+          </svg>
+          <span>闪避</span><i></i>
+        </div>
+        <div class="sb-grid" id="skill-grid"></div>
+        <div class="sb-extra">
+          <button type="button" id="hero-style" aria-label="切换英雄职业"><kbd>V</kbd><span class="style-name">剑魂</span><small id="style-hint"></small></button>
+          <div class="potions" id="potions"></div>
+        </div>
+      </div>
+      <div class="orb mp"><div class="liquid" id="orb-mp"></div><div class="glass"></div><span id="orb-mp-text">100%</span></div>
+      <div class="expbar"><span>Lv.110</span><div class="exp"><div id="exp-fill"></div></div><span>EXP</span></div>
+    </div>
+
+    <!-- 右下菜单 -->
+    <div id="bottom-menu">
+      <button class="bbtn" id="btn-pause" data-ico="gear"><i></i><span>设置</span></button>
+    </div>
+
+    <!-- 连击 -->
+    <div id="combo" class="hidden"><div class="combo-num"><b id="combo-count">0</b><span>连击!</span></div><div class="combo-rank" id="combo-rank">C</div></div>
+
+    <div id="banner"></div>
+  </div>
+
+  <!-- ============ 暂停 / 结算 ============ -->
+  <div id="pause" class="overlay hidden">
+    <div class="panel">
+      <h2>暂 停</h2>
+      <div class="pause-help">方向键移动　双击奔跑　鼠标拖拽视角<br>按住 X 连击　C 跳跃　Z 后跳　1 / 2 / 3 药剂<br>Shift 沿方向闪避，无方向时后撤<br>完美闪避后按 X 反击，按住 X 可自动接招</div>
+      <div id="pause-skills"></div>
+      <button class="menu-btn" data-act="resume"><span>继续战斗</span></button>
+      <button class="menu-btn" data-act="retry"><span>重新挑战</span></button>
+      <button class="menu-btn" data-act="style"><span>V　切换英雄职业　<span class="style-name">剑魂</span></span></button>
+      <button class="menu-btn" data-act="sound"><span id="sound-label">音乐：开</span></button>
+      <button class="menu-btn" data-act="title"><span>返回标题</span></button>
+    </div>
+  </div>
+
+  <div id="result" class="overlay hidden">
+    <div class="panel result-panel">
+      <div class="result-title" id="result-title">地下城通关</div>
+      <div class="result-rank" id="result-rank">SSS</div>
+      <div class="result-stats" id="result-stats"></div>
+      <div class="result-btns">
+        <button class="menu-btn primary" data-act="retry"><span id="retry-label">再次挑战</span></button>
+        <button class="menu-btn" data-act="title"><span>返回标题</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="loading"><div class="spin"></div><p>正在锻造世界……</p></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
